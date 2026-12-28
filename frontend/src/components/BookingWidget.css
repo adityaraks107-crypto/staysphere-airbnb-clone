@@ -1,0 +1,253 @@
+.booking-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.selected-dates-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.date-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+}
+
+.date-cell:first-child {
+  border-right: 1px solid var(--border-strong);
+}
+
+.date-label {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.date-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.clear-dates-btn {
+  align-self: flex-end;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.clear-dates-btn:hover {
+  color: var(--ink);
+}
+
+.calendar-shell {
+  display: flex;
+  justify-content: center;
+  padding: 8px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  overflow-x: auto;
+}
+
+.calendar-shell .rdp-root {
+  --rdp-accent-color: var(--brand);
+  --rdp-accent-background-color: var(--brand-soft);
+  --rdp-range_middle-background-color: var(--brand-soft);
+  --rdp-range_middle-color: var(--ink);
+  --rdp-day-height: 36px;
+  --rdp-day-width: 36px;
+  font-size: 0.875rem;
+}
+
+.calendar-shell .rdp-disabled {
+  text-decoration: line-through;
+  opacity: 0.35;
+}
+
+.calendar-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 36px 12px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.availability-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.guests-select-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.guests-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.guests-select-field select {
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+}
+
+.booking-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.booking-alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.booking-alert.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.booking-alert.warn {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.price-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.breakdown-row.total {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.reserve-btn {
+  width: 100%;
+  padding: 13px 18px;
+}
+
+.confirmation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.confirmation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.confirmation-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.confirmation-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.confirmation-summary {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.confirmation-summary > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.confirmation-summary dt {
+  color: var(--ink-muted);
+}
+
+.confirmation-summary dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.summary-total {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 1rem;
+}
+
+.confirmation-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
