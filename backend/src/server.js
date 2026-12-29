@@ -1,7 +1,8 @@
 const app = require('./app');
 const config = require('./config/env');
 const { connectDatabase } = require('./config/database');
-require('./models');
+const { Listing } = require('./models');
+const { seed } = require('./seed/seedData');
 
 async function startServer() {
   try {
@@ -10,6 +11,12 @@ async function startServer() {
       alter: config.nodeEnv === 'development' && config.database.dialect === 'postgres',
     });
     console.log('Database connected and models synchronized.');
+
+    const existingListings = await Listing.count();
+    if (existingListings === 0) {
+      console.log('Empty database detected — auto-seeding initial listings and demo users...');
+      await seed({ closeConnection: false });
+    }
 
     const server = app.listen(config.port, () => {
       console.log(`Server running in ${config.nodeEnv} mode on http://localhost:${config.port}`);
