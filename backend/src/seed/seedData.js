@@ -289,8 +289,8 @@ const SAMPLE_LISTINGS = [
   },
 ];
 
-async function seed() {
-  const shouldReset = process.argv.includes('--reset');
+async function seed({ closeConnection = true, reset = false } = {}) {
+  const shouldReset = reset || (require.main === module && process.argv.includes('--reset'));
   await connectDatabase({ sync: true, alter: false });
 
   if (shouldReset) {
@@ -407,10 +407,16 @@ async function seed() {
   console.log(`Seed completed successfully (${listings.length} listings available).`);
   console.log('Demo Host:  host@airbnbclone.dev / Password123!');
   console.log('Demo Guest: guest@airbnbclone.dev / Password123!');
-  await sequelize.close();
+  if (closeConnection) {
+    await sequelize.close();
+  }
 }
 
-seed().catch((err) => {
-  console.error('Seed failed:', err);
-  process.exit(1);
-});
+if (require.main === module) {
+  seed({ closeConnection: true }).catch((err) => {
+    console.error('Seed failed:', err);
+    process.exit(1);
+  });
+}
+
+module.exports = { seed };
